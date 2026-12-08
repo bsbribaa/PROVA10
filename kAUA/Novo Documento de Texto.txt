@@ -1,0 +1,25 @@
+SELECT matricula, nome, cpf
+FROM aluno;
+
+
+SELECT professor.nome AS professor, disciplina.nome AS disciplina
+FROM professor
+INNER JOIN disciplina ON professor.id_professor = disciplina.id_professor;
+
+
+SELECT aluno.nome, matricula.nota_final
+FROM aluno
+INNER JOIN matricula ON aluno.id_aluno = matricula.id_aluno
+WHERE matricula.situacao = 'Aprovado';
+
+
+SELECT aluno.nome, matricula.data_matricula
+FROM aluno
+INNER JOIN matricula ON aluno.id_aluno = matricula.id_aluno
+WHERE YEAR(matricula.data_matricula) = 2026;
+
+
+SELECT disciplina.nome AS disciplina, aluno.nome AS aluno
+FROM disciplina
+INNER JOIN matricula ON disciplina.id_disciplina = matricula.id_disciplina
+INNER JOIN aluno ON matricula.id_aluno = aluno.id_aluno;

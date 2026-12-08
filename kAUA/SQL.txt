@@ -1,0 +1,52 @@
+CREATE DATABASE IF NOT EXISTS projeto_final_bdl;
+USE projeto_final_bdl;
+
+CREATE TABLE aluno (
+    id_aluno INT AUTO_INCREMENT PRIMARY KEY,
+    matricula VARCHAR(20) NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) NOT NULL
+);
+
+CREATE TABLE professor (
+    id_professor INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE disciplina (
+    id_disciplina INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    id_professor INT,
+    FOREIGN KEY (id_professor) REFERENCES professor(id_professor)
+);
+
+CREATE TABLE matricula (
+    id_matricula INT AUTO_INCREMENT PRIMARY KEY,
+    id_aluno INT,
+    id_disciplina INT,
+    data_matricula DATE,
+    nota_final DECIMAL(4,2),
+    situacao VARCHAR(20),
+    FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno),
+    FOREIGN KEY (id_disciplina) REFERENCES disciplina(id_disciplina)
+);
+
+INSERT INTO aluno (matricula, nome, cpf) VALUES
+('2026001', 'Lucas Silva', '111.222.333-44'),
+('2026002', 'Mariana Costa', '222.333.444-55'),
+('2026003', 'Pedro Oliveira', '333.444.555-66'),
+('2025004', 'Ana Souza', '444.555.666-77');
+
+INSERT INTO professor (nome) VALUES
+('Carlos Mendes'),
+('Fernanda Lima');
+
+INSERT INTO disciplina (nome, id_professor) VALUES
+('Banco de Dados', 1),
+('Programacao Web', 2);
+
+INSERT INTO matricula (id_aluno, id_disciplina, data_matricula, nota_final, situacao) VALUES
+(1, 1, '2026-02-10', 8.50, 'Aprovado'),
+(2, 1, '2026-02-12', 9.00, 'Aprovado'),
+(3, 2, '2026-02-15', 5.00, 'Reprovado'),
+(4, 2, '2025-08-20', 7.50, 'Aprovado');
